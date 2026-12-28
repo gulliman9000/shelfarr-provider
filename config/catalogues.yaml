@@ -1,0 +1,15 @@
+
+catalogues:
+  open_access:
+    enabled: true
+    timeout: 15
+
+  gutenberg:
+    enabled: true
+    timeout: 15
+
+  libgen:
+    enabled: false
+    mode: metadata_only
+    timeout: 15
+    domains: []
