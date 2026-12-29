@@ -43,6 +43,22 @@ async def health():
 
 
 # ---------------------------------------------------------
+# normalise dates for shelfarr
+# ---------------------------------------------------------
+
+def normalise_published_at(year: Any) -> str | None:
+    if not year:
+        return None
+
+    value = str(year).strip()
+
+    if value.isdigit() and len(value) == 4:
+        return f"{value}-01-01"
+
+    return value
+
+
+# ---------------------------------------------------------
 # Search
 # ---------------------------------------------------------
 
@@ -139,7 +155,7 @@ async def search(request: SearchRequest):
                         download_type="direct",
                         availability="available",
                         info_url=book.get("info_url"),
-                        published_at=str(year) if year else None,
+                        published_at=normalise_published_at(year),
                         provider_payload={
                             "source": source_id,
                             "identifier": identifier,
@@ -148,6 +164,7 @@ async def search(request: SearchRequest):
                         },
                     )
                 )
+
     if successful_sources == 0:
         raise HTTPException(
             status_code=502,
