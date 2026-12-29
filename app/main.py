@@ -46,7 +46,7 @@ async def health():
 # normalise dates for shelfarr
 # ---------------------------------------------------------
 
-def normalise_published_at(year: Any) -> str | None:
+def normalise_published_at(year: any) -> str | None:
     if not year:
         return None
 
