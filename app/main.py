@@ -60,6 +60,7 @@ def normalise_published_at(year: Any) -> str | None:
 
 # ---------------------------------------------------------
 # Search
+
 # ---------------------------------------------------------
 
 @app.post("/search", response_model=SearchResponse)
