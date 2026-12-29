@@ -1,11 +1,12 @@
 services:
   shelfarr-provider:
     container_name: shelfarr-provider
-    build:
-      context: https://github.com/gulliman9000/shelfarr-provider.git
-      dockerfile: dockerfile
+    image: ghcr.io/gulliman9000/shelfarr-provider:latest
     restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
       - ./config:/app/config:ro
+
+
+
