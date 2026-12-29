@@ -23,6 +23,11 @@ class SearchRequest(BaseModel):
     request: ShelfarrRequest | None = None
     book: BookRequest | None = None
 
+class DownloadOption(BaseModel):
+    filename: str
+    format: str | None = None
+    size: int | None = None
+    url: str | None = None
 
 class SearchResult(BaseModel):
     id: str
